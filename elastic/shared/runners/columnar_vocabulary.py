@@ -96,7 +96,7 @@ def _tie_aware(full, timed_rows, columns):
     cutoff = full[TOP_N - 1][1]
     above = {tuple(b[0]): b[1] for b in full if b[1] > cutoff}
     tie = {tuple(b[0]) for b in full if b[1] == cutoff}
-    count_at = columns.index("c")
+    count_at = columns.index("c") if "c" in columns else columns.index("count")
     timed = {tuple(v for i, v in enumerate(r) if i != count_at): r[count_at] for r in timed_rows}
     return {
         "checked": True,
