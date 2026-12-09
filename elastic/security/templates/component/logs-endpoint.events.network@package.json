@@ -285,7 +285,7 @@
                 "type": "keyword"
               },
               "ip": {
-                "type": "ip"
+                "type": "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
               },
               "packets": {
                 "type": "long"
@@ -306,7 +306,7 @@
                 }
               },
               "resolved_ip": {
-                "type": "ip"
+                "type": "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
               },
               "question": {
                 "properties": {
@@ -426,7 +426,7 @@
                 "type": "keyword"
               },
               "ip": {
-                "type": "ip"
+                "type": "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
               },
               "packets": {
                 "type": "long"
@@ -566,7 +566,7 @@
                 "type": "keyword"
               },
               "ip": {
-                "type": "ip"
+                "type": "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
               },
               "name": {
                 "ignore_above": 1024,

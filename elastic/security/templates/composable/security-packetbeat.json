@@ -833,7 +833,7 @@
                   "type" : "keyword"
                 },
                 "ip" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "name" : {
                   "ignore_above" : 1024,
@@ -940,7 +940,7 @@
                   "type" : "long"
                 },
                 "ip" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 }
               }
             },
@@ -953,7 +953,7 @@
               "type" : "keyword"
             },
             "ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "packets" : {
               "type" : "long"
@@ -1288,7 +1288,7 @@
               }
             },
             "ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "serial_number" : {
               "ignore_above" : 1024,
@@ -1546,7 +1546,7 @@
               }
             },
             "ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "cpu" : {
               "properties" : {
@@ -2121,14 +2121,14 @@
               "type" : "keyword"
             },
             "relay_ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "flags" : {
               "ignore_above" : 1024,
               "type" : "keyword"
             },
             "assigned_ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "op_code" : {
               "ignore_above" : 1024,
@@ -2142,13 +2142,13 @@
               "type" : "keyword"
             },
             "server_ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "hops" : {
               "type" : "long"
             },
             "client_ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "option" : {
               "properties" : {
@@ -2168,7 +2168,7 @@
                   "type" : "keyword"
                 },
                 "ntp_servers" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "utc_time_offset_sec" : {
                   "type" : "long"
@@ -2178,10 +2178,10 @@
                   "type" : "text"
                 },
                 "broadcast_address" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "dns_servers" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "hostname" : {
                   "ignore_above" : 1024,
@@ -2192,14 +2192,14 @@
                   "type" : "keyword"
                 },
                 "router" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "parameter_request_list" : {
                   "ignore_above" : 1024,
                   "type" : "keyword"
                 },
                 "requested_ip_address" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "renewal_time_sec" : {
                   "type" : "long"
@@ -2208,13 +2208,13 @@
                   "type" : "object"
                 },
                 "subnet_mask" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "time_servers" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "server_identifier" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "ip_address_lease_time_sec" : {
                   "type" : "long"
@@ -2241,7 +2241,7 @@
         "dns" : {
           "properties" : {
             "resolved_ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "response_code" : {
               "ignore_above" : 1024,
@@ -3169,7 +3169,7 @@
                   "type" : "long"
                 },
                 "ip" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 }
               }
             },
@@ -3206,7 +3206,7 @@
               "type" : "keyword"
             },
             "ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "packets" : {
               "type" : "long"
@@ -3451,7 +3451,7 @@
                   "type" : "long"
                 },
                 "ip" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 }
               }
             },
@@ -3464,7 +3464,7 @@
               "type" : "keyword"
             },
             "ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "packets" : {
               "type" : "long"
@@ -3745,7 +3745,7 @@
               "type" : "keyword"
             },
             "forwarded_ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "application" : {
               "ignore_above" : 1024,
@@ -4265,7 +4265,7 @@
               "type" : "keyword"
             },
             "ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "user" : {
               "ignore_above" : 1024,
@@ -4317,7 +4317,7 @@
                   "type" : "long"
                 },
                 "ip" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 }
               }
             },
@@ -4354,7 +4354,7 @@
               "type" : "keyword"
             },
             "ip" : {
-              "type" : "ip"
+              "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
             },
             "mac" : {
               "ignore_above" : 1024,
@@ -4816,7 +4816,7 @@
                 "owner" : {
                   "properties" : {
                     "ip" : {
-                      "type" : "ip"
+                      "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                     },
                     "session_id" : {
                       "ignore_above" : 1024,
@@ -7343,7 +7343,7 @@
                   "type" : "keyword"
                 },
                 "ip" : {
-                  "type" : "ip"
+                  "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                 },
                 "description" : {
                   "ignore_above" : 1024,
@@ -8062,7 +8062,7 @@
                       "type" : "date"
                     },
                     "ip" : {
-                      "type" : "ip"
+                      "type" : "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
                     },
                     "confidence" : {
                       "ignore_above" : 1024,

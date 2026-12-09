@@ -292,7 +292,7 @@
                 "type": "keyword"
               },
               "ip": {
-                "type": "ip"
+                "type": "ip"{% if ip_index is defined %}, "index": {{ ip_index | tojson }}{% endif %}
               },
               "name": {
                 "ignore_above": 1024,
