@@ -152,6 +152,23 @@ This challenge executes indexing and querying sequentially. Queries will be issu
 
 This challenge indexes like `security-indexing-querying`, then runs distinct Kibana queries from the `hosts`, `overview` and `network` workflows, each as its own task, one after another, with a single client, 10 warmup iterations and 100 iterations. Unlike the composite workflows, each task measures the latency of one search request, without think time. The queries are defined in `operations/kibana-queries.json` (one operation per distinct query), with time ranges fixed to end at `2020-01-02` and the shard request cache disabled. The challenge schedules 25 of the 44 operations: the other 19 match no documents, or only aggregate fields without values, on the `logs-endpoint` corpora, and are covered by the scheduled operations. The challenge file explains why each one is skipped and how to restore it. `query_min_date`, `query_max_date`, `query_max_date_start`, `query_average_interval`, `think_time_interval` and the other time-period parameters have no effect on them; `query_request_params` does apply.
 
+### Security IP Diagnostics (security-ip-diagnostics)
+
+This challenge runs isolated IP operations on data that is already indexed. It complements the Kibana workflows: the workflows show the cost of realistic Security usage, and these operations help explain it. It never indexes, deletes or generates data (`generate-data` is `false`), so run it with `--pipeline=benchmark-only` against the cluster that holds the data.
+
+Each task runs one request class in one time window, with one client, `ip_warmup_iterations` (default `3`) warmup iterations and `ip_iterations` (default `20`) measured iterations. The classes are exact addresses (absent, rare, frequent), CIDR blocks of several prefix lengths, private networks and their exclusion, ranges of three widths, `terms` queries of 10 to 65,000 addresses, `terms`, `cardinality` and `ip_prefix` aggregations, and ES|QL `CIDR_MATCH`, `IN`, `STATS BY` an address, `COUNT_DISTINCT` and `IP_PREFIX`. The windows are `none`, `narrow`, `mid` and `broad`. All requests disable the shard request cache.
+
+The requests come from a JSON file, passed with `ip_params_file`, that `tools/ip_discover.py` writes from the indexed data. The addresses, networks, ranges and windows therefore follow the real distribution, and the same file can be used on several clusters. The tool needs only the Python standard library:
+
+```
+python3 tools/ip_discover.py discover --es http://localhost:9200 --target 'logs-endpoint.events.*' --field source.ip --out ip-params.json
+python3 tools/ip_discover.py verify --es http://other:9200 --params ip-params.json
+```
+
+`discover` runs every request once and stores a digest of each result. `verify` repeats the requests on another cluster and prints every digest that differs, so that arms are compared on identical results. Both classify failures as `too_many_clauses` (the `terms` query exceeds `indices.query.bool.max_clause_count`), `circuit_breaker` or `other`. Use `--on-error=continue`, because large `terms` queries can fail by design.
+
+Challenge parameters: `ip_params_file` (default `ip-params.json`), `ip_classes` and `ip_windows` (lists that select tasks), `ip_warmup_iterations` and `ip_iterations`.
+
 ### Generate source events for detection rules (generate-alerts-source-events)
 
 This challenge is a demo usage of [Geneve](https://github.com/elastic/geneve) via the `events-emitter-source` [parameter source](https://github.com/elastic/rally-tracks/blob/master/elastic/security/parameter_sources/events_emitter.py), it generates source events but does not interact with anything else. It's executed as part of the [it/test_security.py](https://github.com/elastic/rally-tracks/blob/master/it/test_security.py) integration tests. Currently, Geneve is pinned to version [v0.3.0](https://github.com/elastic/rally-tracks/blob/master/elastic/security/track.json#L410). This is the only challenge that depends on Geneve and pyyaml (Geneve requires pyyaml).

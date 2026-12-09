@@ -16,6 +16,7 @@
 # under the License.
 
 from security.parameter_sources.events_emitter import EventsEmitterParamSource
+from security.parameter_sources.ip_diagnostics import IpDiagnosticsParamSource
 from security.runners.emit_events import emit_events
 from shared import parameter_sources
 from shared.parameter_sources.processed import ProcessedCorpusParamSource
@@ -39,6 +40,7 @@ def register(registry):
     registry.register_param_source("component-template-source", ComponentTemplateParamSource)
     registry.register_param_source("composable-template-source", ComposableTemplateParamSource)
     registry.register_param_source("events-emitter-source", EventsEmitterParamSource)
+    registry.register_param_source("ip-diagnostic-source", IpDiagnosticsParamSource)
 
     registry.register_runner("check-datastream", datastream.check_health, async_runner=True)
     registry.register_runner("rollover-datastream", datastream.rollover, async_runner=True)

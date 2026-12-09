@@ -1,0 +1,48 @@
+{% import "rally.helpers" as rally %}
+{#
+  Diagnostic workload for IP predicates. Complements the Kibana workflow challenges: the workflows measure the
+  product-level cost, these isolated operations help explain it. Requests come from a file written by
+  tools/ip_discover.py after data has been indexed, so parameters follow the real distribution.
+  Run it against an existing cluster with --pipeline=benchmark-only. It never indexes or deletes data.
+  "generate-data": false stops the track processors from downloading and generating corpora, which a
+  challenge that indexes nothing does not need. elastic/logs challenges use the same switch.
+#}
+{% set p_ip_params_file = (ip_params_file | default("ip-params.json")) %}
+{% set p_ip_windows = (ip_windows | default(["none", "narrow", "mid", "broad"])) %}
+{% set p_ip_classes = (ip_classes | default([
+  "eq_absent", "eq_rare", "eq_frequent",
+  "cidr_8", "cidr_16", "cidr_20", "cidr_24", "cidr_28", "cidr_private", "not_private",
+  "range_small", "range_medium", "range_large",
+  "terms_10", "terms_100", "terms_1000", "terms_9000", "terms_20000", "terms_65000",
+  "agg_terms", "agg_cardinality", "agg_ip_prefix_16", "agg_ip_prefix_24",
+  "esql_cidr_match", "esql_in_100", "esql_stats_by_ip", "esql_count_distinct", "esql_stats_by_ip_prefix"
+])) %}
+{
+  "name": "security-ip-diagnostics",
+  "description": "Isolated IP predicates and aggregations, with and without time windows, on already indexed Security data.",
+  "parameters": {
+    "generate-data": false
+  },
+  "schedule": [
+    {% set ns = namespace(i=0) %}
+    {% set total = p_ip_classes | length * p_ip_windows | length %}
+    {% for cls in p_ip_classes %}
+    {% for window in p_ip_windows %}
+    {% set ns.i = ns.i + 1 %}
+    {
+      "name": "ip-{{ cls }}-{{ window }}",
+      "operation": {
+        "operation-type": "raw-request",
+        "param-source": "ip-diagnostic-source",
+        "diagnostic": {{ cls | tojson }},
+        "window": {{ window | tojson }},
+        "ip-params-file": {{ p_ip_params_file | tojson }}
+      },
+      "warmup-iterations": {{ ip_warmup_iterations | default(3) }},
+      "iterations": {{ ip_iterations | default(20) }},
+      "clients": 1
+    }{{ "," if ns.i < total else "" }}
+    {% endfor %}
+    {% endfor %}
+  ]
+}
