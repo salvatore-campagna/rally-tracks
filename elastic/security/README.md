@@ -165,7 +165,7 @@ python3 tools/ip_discover.py discover --es http://localhost:9200 --target 'logs-
 python3 tools/ip_discover.py verify --es http://other:9200 --params ip-params.json
 ```
 
-`discover` runs every request once and stores a digest of each result. `verify` repeats the requests on another cluster and prints every digest that differs, so that arms are compared on identical results. Both classify failures as `too_many_clauses` (the `terms` query exceeds `indices.query.bool.max_clause_count`), `circuit_breaker` or `other`. Use `--on-error=continue`, because large `terms` queries can fail by design.
+`discover` runs every request once and stores a digest of each result. `verify` repeats the requests on another cluster and prints every digest that differs, so that arms are compared on identical results. `--skip-classes a,b` builds the named classes but does not send them, so that very large requests can be deferred without changing the other parameters. `verify --only-classes a,b` sends just those classes, and prints the result of a deferred class instead of comparing it. Both classify failures as `too_many_clauses` (the `terms` query exceeds `indices.query.bool.max_clause_count`), `circuit_breaker` or `other`. Use `--on-error=continue`, because large `terms` queries can fail by design.
 
 Challenge parameters: `ip_params_file` (default `ip-params.json`), `ip_classes` and `ip_windows` (lists that select tasks), `ip_warmup_iterations` and `ip_iterations`.
 

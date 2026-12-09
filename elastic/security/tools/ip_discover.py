@@ -157,6 +157,10 @@ def digest(entry, response):
     return out
 
 
+def class_set(text):
+    return set(text.split(",")) if text else set()
+
+
 def classify_error(message):
     """Separates query rejection, circuit breaker failures and other errors."""
     if "maxClauseCount" in message or "too_many_clauses" in message:
@@ -290,8 +294,12 @@ def discover(args):
 
     errors = 0
     error_classes = {}
+    skipped = class_set(args.skip_classes)
     for cls, per_window in diagnostics.items():
         for window, entry in per_window.items():
+            if cls in skipped:
+                entry["expected"] = {"skipped": True}
+                continue
             entry["expected"] = run_entry(client, entry)
             if "error" in entry["expected"]:
                 errors += 1
@@ -331,11 +339,17 @@ def verify(args):
         spec = json.load(f)
     mismatches = 0
     checked = 0
+    only = class_set(args.only_classes)
+    skipped = class_set(args.skip_classes)
     for cls, per_window in spec["diagnostics"].items():
+        if cls in skipped or (only and cls not in only):
+            continue
         for window, entry in per_window.items():
             actual = run_entry(client, entry)
             checked += 1
-            if actual != entry["expected"]:
+            if entry["expected"].get("skipped"):
+                print(f"RESULT {cls}/{window} {json.dumps(actual)[:300]}")
+            elif actual != entry["expected"]:
                 mismatches += 1
                 print(f"MISMATCH {cls}/{window}\n  expected {json.dumps(entry['expected'])[:300]}\n  actual   {json.dumps(actual)[:300]}")
     print(f"checked {checked} requests, {mismatches} mismatches")
@@ -352,6 +366,7 @@ def main():
         p.add_argument("--password", default=os.environ.get("ES_PASS"))
         p.add_argument("--insecure", action="store_true", help="skip TLS certificate verification")
         p.add_argument("--timeout", type=int, default=3600, help="request timeout in seconds")
+        p.add_argument("--skip-classes", default="", help="comma separated classes that are built but not sent")
         if name == "discover":
             p.add_argument("--target", required=True, help="comma separated index or data stream patterns")
             p.add_argument("--field", default="source.ip")
@@ -360,6 +375,7 @@ def main():
             p.add_argument("--max-distinct", type=int, default=2000000)
         else:
             p.add_argument("--params", required=True)
+            p.add_argument("--only-classes", default="", help="comma separated classes to send; the others are skipped")
     args = parser.parse_args()
     sys.exit(discover(args) if args.command == "discover" else verify(args))
 
