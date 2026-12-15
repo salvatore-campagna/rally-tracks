@@ -1,0 +1,60 @@
+{
+  "name": "esql_string_clustered_term_2pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-nginx.access-default | WHERE agent.id == \"8cbf4a6e-5550-4d93-9424-ba20ce89d4b0\" | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_clustered_in_6pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-nginx.access-default | WHERE agent.id IN (\"8cbf4a6e-5550-4d93-9424-ba20ce89d4b0\", \"b9358e71-9788-4cd1-98e9-81b57724c693\", \"127f5f63-d0e6-43b4-ab8b-468b2192c75f\") | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_clustered_range_23pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-nginx.access-default | WHERE agent.id >= \"0\" AND agent.id < \"3\" | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_time_ordered_range_100pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-postgresql.log-default | WHERE postgresql.log.timestamp >= \"2020-01-01 00:00:00\" | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_time_ordered_range_50pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-postgresql.log-default | WHERE postgresql.log.timestamp >= \"2020-01-01 11:22:42.025 UTC\" | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_time_ordered_range_5pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-postgresql.log-default | WHERE postgresql.log.timestamp >= \"2020-01-01 21:03:13.946 UTC\" | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_time_ordered_starts_with_3pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-postgresql.log-default | WHERE STARTS_WITH(postgresql.log.timestamp, \"2020-01-01 09\") | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_time_ordered_term",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-postgresql.log-default | WHERE postgresql.log.timestamp == \"2020-01-01 11:22:43.157 UTC\" | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_time_ordered_in_8",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-postgresql.log-default | WHERE postgresql.log.timestamp IN (\"2020-01-01 00:50:11.930 UTC\", \"2020-01-01 03:52:54.334 UTC\", \"2020-01-01 04:20:08.977 UTC\", \"2020-01-01 08:00:50.710 UTC\", \"2020-01-01 11:22:43.157 UTC\", \"2020-01-01 15:54:26.807 UTC\", \"2020-01-01 17:16:39.951 UTC\", \"2020-01-01 17:49:54.539 UTC\") | STATS c = COUNT(*)"
+},
+{
+  "name": "esql_string_unordered_term_1pct",
+  "operation-type": "esql",
+  "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "query": "FROM {{p_esql_target_prefix}}logs-postgresql.log-default | WHERE postgresql.log.query == \"SELECT cost, selling_price FROM products WHERE id=$1\" | STATS c = COUNT(*)"
+}
