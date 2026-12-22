@@ -1,0 +1,255 @@
+{
+  "name": "columnar_vocab_clear_caches",
+  "operation-type": "raw-request",
+  "method": "POST",
+  "path": "/_cache/clear?query=true&request=true&fielddata=true",
+  "include-in-reporting": false
+},
+{
+  "name": "columnar_vocab_ea_term",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "event.action",
+  "kind": "term",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ea_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "event.action",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ea_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "event.action",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ea_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "event.action",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_pn_term",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "filebeat-*",
+  "field": "process.name",
+  "kind": "term",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_pn_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "filebeat-*",
+  "field": "process.name",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_pn_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "filebeat-*",
+  "field": "process.name",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_pn_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "filebeat-*",
+  "field": "process.name",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fp_term",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "file.path",
+  "kind": "term",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fp_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "file.path",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fp_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "file.path",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fp_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "auditbeat-*",
+  "field": "file.path",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ci_term",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "network.community_id",
+  "kind": "term",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ci_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "network.community_id",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ci_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "network.community_id",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ci_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "network.community_id",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fi_term",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "flow.id",
+  "kind": "term",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fi_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "flow.id",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fi_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "flow.id",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_fi_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "packetbeat-*",
+  "field": "flow.id",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ri_term",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "winlogbeat-*",
+  "field": "winlog.record_id",
+  "kind": "term",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ri_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "winlogbeat-*",
+  "field": "winlog.record_id",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ri_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "winlogbeat-*",
+  "field": "winlog.record_id",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_ri_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "winlogbeat-*",
+  "field": "winlog.record_id",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_validate",
+  "operation-type": "columnar-vocab-validate-columns",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "columns": [
+    {
+      "index": "auditbeat-*",
+      "field": "event.action"
+    },
+    {
+      "index": "filebeat-*",
+      "field": "process.name"
+    },
+    {
+      "index": "auditbeat-*",
+      "field": "file.path"
+    },
+    {
+      "index": "packetbeat-*",
+      "field": "network.community_id"
+    },
+    {
+      "index": "packetbeat-*",
+      "field": "flow.id"
+    },
+    {
+      "index": "winlogbeat-*",
+      "field": "winlog.record_id"
+    }
+  ],
+  "include-in-reporting": false
+}

@@ -178,6 +178,25 @@ async def string_query(es, params):
     return {"weight": 1, "unit": "ops", "hits": response["hits"]["total"]["value"], "literal": _digest(literal)[:12]}
 
 
+async def validate_columns(es, params):
+    """Writes the evidence of identical data across arms for a list of columns: for each {index, field}, the document total, the number of
+    distinct terms and a digest of the complete term and count list. The file is on the load driver. It is not a timed task."""
+    name = params.get("label", "unnamed")
+    out_dir = os.path.expanduser(params.get("output-dir", "~/columnar-vocabulary"))
+    os.makedirs(out_dir, exist_ok=True)
+    result = {"name": name, "columns": {}}
+    for column in params["columns"]:
+        counts = await _value_counts_of(es, column["index"], column["field"])
+        result["columns"][f"{column['index']}|{column['field']}"] = {
+            "distinct": len(counts),
+            "docs": sum(c for _, c in counts),
+            "hash": _digest(counts),
+        }
+    with open(os.path.join(out_dir, f"validation-{name}.json"), "w") as out:
+        json.dump(result, out, indent=2)
+    return {"weight": 1, "unit": "ops"}
+
+
 def _digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
 

@@ -24,7 +24,7 @@ from shared.parameter_sources.templates import (
     ComposableTemplateParamSource,
 )
 from shared.parameter_sources.workflow_selector import WorkflowSelectorParamSource
-from shared.runners import datastream
+from shared.runners import columnar_vocabulary, datastream
 from shared.runners.bulk import RawBulkIndex
 from shared.runners.ilm import create_ilm
 from shared.runners.pipelines import create_pipeline
@@ -44,6 +44,8 @@ def register(registry):
     registry.register_runner("rollover-datastream", datastream.rollover, async_runner=True)
     registry.register_runner("set-shards-datastream", datastream.shards, async_runner=True)
     registry.register_runner("emit-events", emit_events, async_runner=True)
+    registry.register_runner("columnar-vocab-string-query", columnar_vocabulary.string_query, async_runner=True)
+    registry.register_runner("columnar-vocab-validate-columns", columnar_vocabulary.validate_columns, async_runner=True)
 
     registry.register_param_source("processed-source", ProcessedCorpusParamSource)
 
