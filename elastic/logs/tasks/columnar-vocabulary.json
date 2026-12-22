@@ -1,5 +1,12 @@
+{% set heavy = ["q1", "q3", "q4"] %}
 {% set queries = ["q1", "q2", "q3", "q4"] %}
 {% set operations = {"q1": "esql_basic_count_group_3", "q2": "columnar_vocab_host_mac_term_count", "q3": "columnar_vocab_host_mac_group", "q4": "columnar_vocab_redis_args_group"} %}
+{% if (columnar_vocab_gap_queries | default(true)) %}
+{% set queries = queries + ["m_terms", "m_prefix", "m_range", "m_absent", "r_term", "r_terms", "r_prefix", "r_absent", "h_prefix", "u_prefix", "u_range"] %}
+{% for key in ["m_terms", "m_prefix", "m_range", "m_absent", "r_term", "r_terms", "r_prefix", "r_absent", "h_prefix", "u_prefix", "u_range"] %}
+{% set _ = operations.update({key: "columnar_vocab_" ~ key}) %}
+{% endfor %}
+{% endif %}
 {% for cycle in range(cycles) %}
 {% for position in range(queries | length) %}
 {% set query = queries[(order_id + cycle + position) % (queries | length)] %}
@@ -13,7 +20,7 @@
   "operation": "{{ operations[query] }}",
   "clients": 1,
   "warmup-iterations": {{ warmup }},
-  "iterations": {{ iterations }},
+  "iterations": {{ iterations if query in heavy else light_iterations }},
   "tags": ["columnar-vocab", "{{ query }}"]
 },
 {% endfor %}

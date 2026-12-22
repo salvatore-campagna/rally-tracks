@@ -25,4 +25,103 @@
   "label": "{{ columnar_vocab_label | default('unnamed') }}",
   "q1-query": "FROM logs-* | STATS count=count(*) BY agent.version, agent.type, agent.hostname | SORT count DESC | LIMIT 20",
   "include-in-reporting": false
+},
+{
+  "name": "columnar_vocab_m_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-system.syslog-*",
+  "field": "host.mac",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_m_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-system.syslog-*",
+  "field": "host.mac",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_m_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-system.syslog-*",
+  "field": "host.mac",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_m_absent",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-system.syslog-*",
+  "field": "host.mac",
+  "kind": "absent",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_r_term",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-redis.slowlog-*",
+  "field": "redis.slowlog.args",
+  "kind": "term",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_r_terms",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-redis.slowlog-*",
+  "field": "redis.slowlog.args",
+  "kind": "terms",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_r_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-redis.slowlog-*",
+  "field": "redis.slowlog.args",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_r_absent",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-redis.slowlog-*",
+  "field": "redis.slowlog.args",
+  "kind": "absent",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_h_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-system.auth-*",
+  "field": "host.hostname",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_u_prefix",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-nginx.access-*",
+  "field": "url.query",
+  "kind": "prefix",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
+},
+{
+  "name": "columnar_vocab_u_range",
+  "operation-type": "columnar-vocab-string-query",
+  "index": "logs-nginx.access-*",
+  "field": "url.query",
+  "kind": "range",
+  "label": "{{ columnar_vocab_label | default('unnamed') }}",
+  "include-in-reporting": true
 }

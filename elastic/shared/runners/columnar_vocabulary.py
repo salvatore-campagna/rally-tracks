@@ -64,6 +64,120 @@ async def term_count(es, params):
     return {"weight": 1, "unit": "ops", "hits": response["hits"]["total"]["value"]}
 
 
+_value_counts = {}
+_literals = {}
+PREFIX_SHARE = 0.05
+RANGE_SHARE = 0.05
+TERMS_COUNT = 8
+
+
+async def _value_counts_of(es, index, field):
+    """Every (term, document count) pair of a field, in term byte order. A composite aggregation pages through all terms. Cached."""
+    key = (index, field)
+    if key not in _value_counts:
+        counts = []
+        after = None
+        while True:
+            spec = {"sources": [{"v": {"terms": {"field": field}}}], "size": PAGE_SIZE}
+            if after is not None:
+                spec["after"] = after
+            response = await es.perform_request(
+                method="POST", path=f"/{index}/_search", params={"request_cache": "false"}, body={"size": 0, "aggs": {"g": {"composite": spec}}}
+            )
+            agg = response["aggregations"]["g"]
+            counts.extend((b["key"]["v"], b["doc_count"]) for b in agg["buckets"])
+            after = agg.get("after_key")
+            if after is None or not agg["buckets"]:
+                break
+        counts.sort(key=lambda c: c[0].encode("utf-8"))
+        _value_counts[key] = counts
+    return _value_counts[key]
+
+
+def _frequency_order(counts):
+    return sorted(counts, key=lambda c: (-c[1], c[0].encode("utf-8")))
+
+
+def _literal_for(kind, counts):
+    """The query literal of a kind, from the full term list only, so equal data gives the same literal on every arm.
+
+    term: the term of median frequency. terms: TERMS_COUNT terms around that rank. prefix: the shortest prefix of the median term
+    that matches at most PREFIX_SHARE of the documents. range: the term interval around the median document position that holds about
+    RANGE_SHARE of the documents, bounds inclusive. absent: the median term with a suffix that no term has."""
+    by_frequency = _frequency_order(counts)
+    middle = len(by_frequency) // 2
+    median = by_frequency[middle][0]
+    total = sum(c for _, c in counts)
+    if kind == "term":
+        return median
+    if kind == "terms":
+        low = max(0, middle - TERMS_COUNT // 2)
+        return sorted(v for v, _ in by_frequency[low : low + TERMS_COUNT])
+    if kind == "prefix":
+        for length in range(1, len(median) + 1):
+            prefix = median[:length]
+            if sum(c for v, c in counts if v.startswith(prefix)) <= PREFIX_SHARE * total:
+                return prefix
+        return median
+    if kind == "range":
+        target_low = total * (0.5 - RANGE_SHARE / 2)
+        target_high = total * (0.5 + RANGE_SHARE / 2)
+        running = 0
+        low_term, high_term = counts[0][0], counts[-1][0]
+        found_low = False
+        for term, count in counts:
+            running += count
+            if not found_low and running >= target_low:
+                low_term, found_low = term, True
+            if running >= target_high:
+                high_term = term
+                break
+        return [low_term, high_term]
+    if kind == "absent":
+        known = {v for v, _ in counts}
+        candidate = median + "~absent"
+        while candidate in known:
+            candidate += "~"
+        return candidate
+    raise ValueError(f"unknown query kind [{kind}]")
+
+
+def _query_for(kind, field, literal):
+    if kind in ("term", "absent"):
+        return {"term": {field: literal}}
+    if kind == "terms":
+        return {"terms": {field: literal}}
+    if kind == "prefix":
+        return {"prefix": {field: {"value": literal}}}
+    return {"range": {field: {"gte": literal[0], "lte": literal[1]}}}
+
+
+async def string_query(es, params):
+    """A filter on one string field with a literal taken from the data: term, terms, prefix, range, or an absent term. The task runs a
+    search with track_total_hits and the request cache off. It reports the hit count and a digest of the literal, so that equal data
+    shows equal hits and the same literal on every arm. The resolved literals are also written once to the load driver."""
+    index, field, kind = params["index"], params["field"], params["kind"]
+    key = (index, field, kind)
+    if key not in _literals:
+        counts = await _value_counts_of(es, index, field)
+        _literals[key] = _literal_for(kind, counts)
+        out_dir = os.path.expanduser(params.get("output-dir", "~/columnar-vocabulary"))
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.join(out_dir, f"literals-{params.get('label', 'unnamed')}.json")
+        known = json.load(open(path)) if os.path.exists(path) else {}
+        known[f"{index}|{field}|{kind}"] = {"literal": _literals[key], "distinct": len(counts), "docs": sum(c for _, c in counts)}
+        with open(path, "w") as out:
+            json.dump(known, out, indent=1)
+    literal = _literals[key]
+    response = await es.perform_request(
+        method="POST",
+        path=f"/{index}/_search",
+        params={"request_cache": "false"},
+        body={"size": 0, "track_total_hits": True, "query": _query_for(kind, field, literal)},
+    )
+    return {"weight": 1, "unit": "ops", "hits": response["hits"]["total"]["value"], "literal": _digest(literal)[:12]}
+
+
 def _digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
 

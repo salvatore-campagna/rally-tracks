@@ -87,6 +87,7 @@ def register(registry):
 
     registry.register_runner("columnar-vocab-term-count", columnar_vocabulary.term_count, async_runner=True)
     registry.register_runner("columnar-vocab-validate", columnar_vocabulary.validate, async_runner=True)
+    registry.register_runner("columnar-vocab-string-query", columnar_vocabulary.string_query, async_runner=True)
 
     registry.register_runner("create-ilm", create_ilm, async_runner=True)
     registry.register_runner("create-slm", create_slm, async_runner=True)

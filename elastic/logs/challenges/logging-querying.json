@@ -78,6 +78,7 @@
       {% set cycles = (columnar_vocab_cycles | default(3)) | int %}
       {% set warmup = (columnar_vocab_warmup_iterations | default(20)) | int %}
       {% set iterations = (columnar_vocab_iterations | default(100)) | int %}
+      {% set light_iterations = (columnar_vocab_light_iterations | default(200)) | int %}
       {% include "tasks/columnar-vocabulary.json" %}
       {%- endif %}
       {%- endif %}
