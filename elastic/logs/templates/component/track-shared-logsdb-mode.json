@@ -27,6 +27,9 @@
             {% if columnar_experiment_string_layout %}
             ,"experimental.columnar.string_layout": {{ columnar_experiment_string_layout | tojson }}
             {% endif %}
+            {% if columnar_experiment_dictionary_min_coverage is defined %}
+            ,"experimental.columnar.dictionary_min_coverage": {{ columnar_experiment_dictionary_min_coverage | tojson }}
+            {% endif %}
             {% if index_mode == "logsdb_columnar" or index_mode == "logsdb" or index_mode == "time_series" %}
             ,"disable_sequence_numbers": true
             {% endif %}
