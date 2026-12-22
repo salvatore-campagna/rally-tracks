@@ -1,4 +1,5 @@
 {% set heavy = ["q1", "q3", "q4"] %}
+{% set light_iterations = (columnar_vocab_light_iterations | default(200)) | int %}
 {% set queries = ["q1", "q2", "q3", "q4"] %}
 {% set operations = {"q1": "esql_basic_count_group_3", "q2": "columnar_vocab_host_mac_term_count", "q3": "columnar_vocab_host_mac_group", "q4": "columnar_vocab_redis_args_group"} %}
 {% if (columnar_vocab_gap_queries | default(true)) %}
