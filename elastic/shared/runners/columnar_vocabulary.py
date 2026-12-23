@@ -187,9 +187,11 @@ async def validate_columns(es, params):
     result = {"name": name, "columns": {}}
     for column in params["columns"]:
         counts = await _value_counts_of(es, column["index"], column["field"])
+        response = await es.perform_request(method="POST", path=f"/{column['index']}/_count", body={"query": {"exists": {"field": column["field"]}}})
         result["columns"][f"{column['index']}|{column['field']}"] = {
             "distinct": len(counts),
             "docs": sum(c for _, c in counts),
+            "docs_with_field": response["count"],
             "hash": _digest(counts),
         }
     with open(os.path.join(out_dir, f"validation-{name}.json"), "w") as out:
